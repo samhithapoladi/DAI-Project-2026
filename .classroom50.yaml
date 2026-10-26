@@ -1,0 +1,8 @@
+schema: "classroom50/repo-config/v1"
+classroom: "dai-aug-2026"
+assignment: "openproject"
+secret: "dai2026"
+owner:
+  username: "samhithapoladi"
+  id: 219175672
+  accepted_at: "2026-10-26T17:19:49Z"
