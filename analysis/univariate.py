@@ -54,8 +54,8 @@ real_df = df[df["label_binary"] == 0]
 fake_df = df[df["label_binary"] == 1]
 
 for col in feature_cols:
-  r_vals = real_df[col].dropna().tolist()
-  f_vals = fake_df[col].dropna().tolist()
+  r_vals = real_df[col].tolist()
+  f_vals = fake_df[col].tolist()
 
   results.append({
       "Feature": col,
@@ -68,5 +68,4 @@ for col in feature_cols:
 
 summary_df = pd.DataFrame(results)
 summary_df.to_csv("univariate_summary_results.csv", index=False)
-print("Univariate analysis complete (No NumPy)! Saved to csv.")
 print(summary_df.to_string())
