@@ -1,4 +1,4 @@
-import re   # added for text repair
+import re 
 import pandas as pd
 
 def standardize_date(row):
