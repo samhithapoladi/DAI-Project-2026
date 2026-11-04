@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 
 
-df = pd.read_csv("ifnd_features_master.csv")
+df = pd.read_csv("../data/ifnd_features_master.csv")
 
 exclude_cols = [
     "row_id",
