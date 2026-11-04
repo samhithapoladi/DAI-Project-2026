@@ -34,7 +34,7 @@ def cohens_d(group1, group2):
     return 0.0
   return (mean(group1) - mean(group2)) / pooled_se
 
-df = pd.read_csv("ifnd_features_master.csv")
+df = pd.read_csv("../data/ifnd_features_master.csv")
 
 exclude_cols = [
     "row_id",
@@ -69,3 +69,38 @@ for col in feature_cols:
 summary_df = pd.DataFrame(results)
 summary_df.to_csv("univariate_summary_results.csv", index=False)
 print(summary_df.to_string())
+
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+summary_df['abs_d'] = summary_df['Cohens d'].abs()
+plot_df = summary_df.sort_values(by='abs_d', ascending=False)
+
+
+plt.figure(figsize=(10, 8))
+sns.barplot(
+    x="Cohens d", 
+    y="Feature", 
+    data=plot_df, 
+    palette="coolwarm",
+    hue="Feature",
+    legend=False
+)
+
+
+plt.axvline(0, color='black', linewidth=1)
+plt.axvline(0.5, color='red', linestyle='--', alpha=0.6, label='Medium Effect Threshold (0.5)')
+plt.axvline(-0.5, color='red', linestyle='--', alpha=0.6)
+plt.axvline(0.2, color='gray', linestyle=':', alpha=0.6, label='Small Effect Threshold (0.2)')
+plt.axvline(-0.2, color='gray', linestyle=':', alpha=0.6)
+
+
+plt.title("Cohen's d Effect Size by Linguistic Feature", fontsize=14, pad=15)
+plt.xlabel("Cohen's d Score (Positive = Higher in Real News, Negative = Higher in Fake News)", fontsize=12)
+plt.ylabel("Dataset Feature", fontsize=12)
+plt.legend(loc="lower right")
+plt.grid(axis='x', linestyle='--', alpha=0.7)
+plt.tight_layout()
+
+
+plt.savefig("cohens_d_plot.png", dpi=300)
